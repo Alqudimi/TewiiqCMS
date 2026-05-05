@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/../vendor/autoload.php';
 require_once __DIR__ . '/../models/User.php';
+require_once __DIR__ . '/../helpers/CSRF.php';
 
 class AuthController 
 {
@@ -29,6 +30,13 @@ class AuthController
             exit;
         }
         
+        // CSRF Protection
+        if (!CSRF::verifyToken($_POST['csrf_token'] ?? '')) {
+            $_SESSION['error'] = 'خطأ في التحقق من الأمان (CSRF). يرجى المحاولة مرة أخرى.';
+            header('Location: /login');
+            exit;
+        }
+
         $identifier = $_POST['identifier'] ?? '';
         $password = $_POST['password'] ?? '';
         $remember = isset($_POST['remember']);
@@ -68,6 +76,13 @@ class AuthController
             exit;
         }
         
+        // CSRF Protection
+        if (!CSRF::verifyToken($_POST['csrf_token'] ?? '')) {
+            $_SESSION['error'] = 'خطأ في التحقق من الأمان (CSRF). يرجى المحاولة مرة أخرى.';
+            header('Location: /register');
+            exit;
+        }
+
         $username = trim($_POST['username'] ?? '');
         $email = trim($_POST['email'] ?? '');
         $fullname = trim($_POST['fullname'] ?? '');

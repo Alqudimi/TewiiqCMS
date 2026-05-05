@@ -39,6 +39,8 @@
                     <?php endif; ?>
 
                     <form method="POST" action="/register">
+                        <?php require_once __DIR__ . '/../../helpers/CSRF.php'; ?>
+                        <?= CSRF::input() ?>
                         <div class="mb-3">
                             <label for="fullname" class="form-label">الاسم الكامل</label>
                             <input type="text" class="form-control" id="fullname" name="fullname" 
