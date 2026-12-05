@@ -35,6 +35,8 @@
                     <?php endif; ?>
 
                     <form method="POST" action="/login">
+                        <?php require_once __DIR__ . '/../../helpers/CSRF.php'; ?>
+                        <?= CSRF::input() ?>
                         <div class="mb-3">
                             <label for="identifier" class="form-label">اسم المستخدم أو البريد الإلكتروني</label>
                             <input type="text" class="form-control" id="identifier" name="identifier" required>
