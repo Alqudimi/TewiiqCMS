@@ -101,7 +101,12 @@ class ReelController
             mkdir($uploadDir, 0755, true);
         }
         
-        $fileExtension = pathinfo($_FILES['video']['name'], PATHINFO_EXTENSION);
+        $fileExtension = strtolower(pathinfo($_FILES['video']['name'], PATHINFO_EXTENSION));
+        if (!in_array($fileExtension, ['mp4', 'webm', 'mov', 'm4v', 'ogv'], true)) {
+            $_SESSION['error'] = 'يرجى اختيار ملف فيديو صحيح';
+            header('Location: /reels/create');
+            exit;
+        }
         $fileName = uniqid() . '_' . time() . '.' . $fileExtension;
         $filePath = $uploadDir . $fileName;
         
